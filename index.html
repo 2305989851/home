@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人主页 - 大学生</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+        }
+        
+        .header-info h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .core-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .tag {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        h3 {
+            color: #555;
+            margin: 15px 0 10px;
+        }
+        
+        .info-item {
+            margin: 10px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .info-item::before {
+            content: "•";
+            color: #667eea;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .skill-category {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .skill-category h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .skill-list {
+            list-style: none;
+        }
+        
+        .skill-list li {
+            margin: 5px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .skill-level {
+            font-size: 0.8em;
+            color: #666;
+        }
+        
+        .experience-item {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .experience-item .title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .experience-item .meta {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .experience-item .description {
+            font-size: 0.9em;
+        }
+        
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .achievement-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .achievement-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .hobbies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .hobby-tag {
+            background: #e3f2fd;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #1976d2;
+        }
+        
+        .philosophy {
+            background: #f3e5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        
+        .links {
+            margin: 15px 0;
+        }
+        
+        .link-item {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .link-item a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .link-item a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=college%20student%20avatar%2C%20clear%20photo%2C%20youthful%2C%20natural%20lighting%2C%20smiling%2C%20campus%20background&image_size=square_hd" alt="个人头像" class="avatar">
+            <div class="header-info">
+                <h1>史获新</h1>
+                <div class="core-tags">
+                    <span class="tag">电子科技大学成都学院软件工程专业大二</span>
+                    <span class="tag">前端开发学习者</span>
+                    <span class="tag">数据分析爱好者</span>
+                </div>
+                <p>电子科技大学成都学院 软件工程专业</p>
+                <p>2024级 | 预计2028年毕业 | 本科</p>
+            </div>
+        </header>
+        
+        <section id="core-info">
+            <h2>核心必备信息</h2>
+            
+            <h3>核心学习能力</h3>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>技术类</h4>
+                    <ul class="skill-list">
+                        <li>Python <span class="skill-level">熟练</span></li>
+                        <li>Java <span class="skill-level">掌握</span></li>
+                        <li>数据结构 <span class="skill-level">基础</span></li>
+                        <li>HTML/CSS <span class="skill-level">了解</span></li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>非技术类</h4>
+                    <ul class="skill-list">
+                        <li>PPT制作 <span class="skill-level">熟练</span></li>
+                        <li>写作 <span class="skill-level">掌握</span></li>
+                        <li>英语口语 <span class="skill-level">良好</span></li>
+                        <li>数据分析 <span class="skill-level">了解</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>核心课程</h3>
+            <div class="info-item">数据结构、操作系统、机器学习 (90+)</div>
+            <div class="info-item">计算机网络、数据库原理、软件工程</div>
+            
+            <h3>便捷联系方式</h3>
+            <div class="info-item">邮箱：2305989851@qq.com</div>
+            <div class="info-item">QQ：2305989851</div>
+        </section>
+        
+        <section id="advanced-info">
+            <h2>进阶加分信息</h2>
+            
+            <h3>校园实践/经历</h3>
+            <div class="experience-item">
+                <div class="title">班级生活委员</div>
+                <div class="meta">2024 - 至今</div>
+                <div class="description">负责班级日常事务管理，组织班级活动，协调同学关系，营造良好的班级氛围。</div>
+            </div>
+            <div class="experience-item">
+                <div class="title">易班部门干事</div>
+                <div class="meta">2024 - 至今</div>
+                <div class="description">参与易班平台运营，协助组织线上活动，提升班级在易班平台的活跃度。</div>
+            </div>
+            <div class="experience-item">
+                <div class="title">开源社团干事</div>
+                <div class="meta">2024 - 至今</div>
+                <div class="description">参与开源项目学习与实践，协助社团活动组织，推广开源文化。</div>
+            </div>
+            
+            <h3>竞赛/获奖成果</h3>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <h4>证书</h4>
+                    <div class="info-item">计算机二级 (Python) | 2024</div>
+                    <div class="info-item">普通话二甲 | 2024</div>
+                </div>
+            </div>
+            
+            <h3>学习计划</h3>
+            <div class="info-item">正在学习：Java面向对象编程、数据结构</div>
+            <div class="info-item">计划：2026年考取CET-6证书</div>
+            <div class="info-item">计划：2026年学习前端框架（Vue/React）</div>
+        </section>
+        
+        <section id="personal-info">
+            <h2>个性化补充信息</h2>
+            
+            <h3>兴趣爱好</h3>
+            <div class="hobbies">
+                <span class="hobby-tag">摄影</span>
+                <span class="hobby-tag">PS</span>
+                <span class="hobby-tag">编程</span>
+            </div>
+            
+            <h3>个人理念/学习感悟</h3>
+            <div class="philosophy">
+                "在学习中试错，在实践中成长"
+                <br>
+                "专注专业学习，也热爱校园生活"
+            </div>
+        </section>
+    </div>
+</body>
+</html>
